@@ -137,6 +137,10 @@ def mmseqs_search_monomer(
                             base.joinpath("res_exp_realign"), base.joinpath("res_exp_realign_filter"), "--db-load-mode",
                             str(db_load_mode), "--qid", "0", "--qsc", str(qsc), "--diff", "0", "--threads",
                             str(threads), "--max-seq-id", "1.0", "--filter-min-enable", "100"])
+        run_mmseqs(mmseqs, ["convertalis", base.joinpath("qdb"), dbbase.joinpath(f"{uniref_db}{dbSuffix1}"),
+                            base.joinpath("res_exp_realign_filter"), base.joinpath("uniref_tax.m8"), "--format-output",
+                            "query,target,taxid,taxname,taxlineage,fident,alnlen,mismatch,gapopen,qstart,qend,tstart,tend,evalue,bits,cigar",
+                            "--db-load-mode", str(db_load_mode), "--threads", str(threads)])
         run_mmseqs(mmseqs, ["result2msa", base.joinpath("qdb"), dbbase.joinpath(f"{uniref_db}{dbSuffix1}"),
                             base.joinpath("res_exp_realign_filter"), base.joinpath("uniref.a3m"), "--msa-format-mode",
                             "6", "--db-load-mode", str(db_load_mode), "--threads", str(threads)] + filter_param)
